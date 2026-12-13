@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14283f">
+<title>Antropometría Corporal | Informe final</title>
+<style>
+:root{
+  --navy:#14283f;--navy2:#24415e;--ink:#243448;--muted:#687789;
+  --paper:#f3f6f9;--line:#dfe6ed;--white:#fff;--gold:#c6a36b;
+  --green:#239b68;--green-bg:#e3f5ec;--yellow:#d79b19;--yellow-bg:#fff3d2;
+  --red:#d65353;--red-bg:#fde8e8;--blue:#477da9;--blue-bg:#e8f1f8;
+  --grey:#b8c2cc;--grey-bg:#eff2f5;--shadow:0 10px 28px rgba(20,40,63,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+.app{max-width:1450px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:20px 24px;border-radius:18px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-mark{height:46px;width:46px;border:1px solid #bfa477;border-radius:13px;display:grid;place-items:center;color:#e6ce9e;font-size:22px;font-weight:900}
+.brand h1{font-size:18px;letter-spacing:.1em;margin:0 0 4px}
+.brand p{font-size:12px;color:#d8e2ec;margin:0}
+.header-tag{border:1px solid #ffffff55;border-radius:99px;padding:8px 11px;font-size:10px;letter-spacing:.08em;white-space:nowrap}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 3px 16px}
+.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:850}
+.intro h2{font-size:24px;color:var(--navy);margin:4px 0 5px}
+.intro p{font-size:13px;color:var(--muted);margin:0;line-height:1.5;max-width:700px}
+.layout{display:grid;grid-template-columns:minmax(310px,.92fr) minmax(470px,1.28fr);gap:17px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.panel h3{font-size:16px;color:var(--navy);margin:4px 0 12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.section-head h3{margin:4px 0 0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:11px;font-weight:750;color:#526174}
+input,select,textarea{width:100%;min-width:0;border:1px solid #d8e0e8;border-radius:9px;padding:10px;background:white;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#7698b6;box-shadow:0 0 0 3px #477da91a}
+.helper{font-size:10px;color:#8793a0;line-height:1.45;margin:8px 0 0}
+.metric-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.metric{background:#f2f5f8;border-radius:11px;padding:10px}
+.metric span{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}
+.metric strong{display:block;font-size:18px;color:var(--navy);font-variant-numeric:tabular-nums}
+.metric small{font-size:9px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:0;border-radius:10px;padding:11px 13px;font-size:12px;font-weight:800;cursor:pointer}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.gold{background:#c6a36b;color:#182b40}
+.btn.secondary{background:#edf2f6;color:var(--navy)}
+.btn.outline{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.btn.danger{background:#fff0f0;color:#a33d3d}
+.btn.block{width:100%}
+.btn:hover{filter:brightness(.97);transform:translateY(-1px)}
+.cta-row{display:flex;gap:9px;flex-wrap:wrap}
+.cta-row .btn{white-space:nowrap}
+.right-col{min-width:0}
+.auto-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.result-card{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff;min-width:0}
+.result-card span{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
+.result-card strong{display:block;font-size:12px;line-height:1.35}
+.result-card small{display:block;font-size:9px;color:var(--muted);line-height:1.45;margin-top:4px}
+.result-card.green{background:var(--green-bg);border-color:#b8e3ce}.result-card.green strong{color:#176b49}
+.result-card.yellow{background:var(--yellow-bg);border-color:#f0d99b}.result-card.yellow strong{color:#8b6511}
+.result-card.red{background:var(--red-bg);border-color:#f2c2c2}.result-card.red strong{color:#a63a3a}
+.result-card.pending{background:var(--grey-bg)}
+.result-card.blue{background:var(--blue-bg);border-color:#c8dceb}
+.legend{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:99px;font-size:9px;font-weight:800}
+.dot{height:7px;width:7px;border-radius:50%;display:inline-block}
+.legend .g{background:var(--green-bg);color:#176b49}.legend .g .dot{background:var(--green)}
+.legend .y{background:var(--yellow-bg);color:#8b6511}.legend .y .dot{background:var(--yellow)}
+.legend .r{background:var(--red-bg);color:#a63a3a}.legend .r .dot{background:var(--red)}
+.legend .b{background:var(--blue-bg);color:#315d7e}.legend .b .dot{background:var(--blue)}
+.legend .n{background:var(--grey-bg);color:#596574}.legend .n .dot{background:var(--grey)}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.body-card{border:1px solid var(--line);border-radius:13px;background:linear-gradient(#fbfcfd,#f4f7fa);padding:10px 7px;text-align:center;min-width:0}
+.body-card h4{font-size:10px;letter-spacing:.12em;color:#66778a;margin:0 0 3px}
+.body-card svg{width:100%;height:275px;max-width:230px;display:block;margin:auto}
+.body-base{fill:#e5eaf0;stroke:#b9c5d0;stroke-width:1.5;stroke-linejoin:round}
+.zone{stroke:#fff;stroke-width:1.7;transition:fill .2s}
+.zone.status-none{fill:#cbd4dd}
+.zone.status-recorded{fill:#83a9c6}
+.zone.status-green{fill:var(--green)}
+.zone.status-yellow{fill:var(--yellow)}
+.zone.status-red{fill:var(--red)}
+.body-line{fill:none;stroke:#c2ccd6;stroke-width:1}
+.map-label{font-size:6.5px;font-weight:850;fill:#3e5368;text-anchor:middle;paint-order:stroke;stroke:#f7f9fb;stroke-width:2px;stroke-linejoin:round}
+.body-note{font-size:9px;color:#8b97a4;margin-top:2px}
+.zone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.zone-card{border:1px solid var(--line);border-left:4px solid var(--grey);border-radius:10px;padding:9px;background:#fff;min-width:0}
+.zone-card.green{border-left-color:var(--green)}.zone-card.yellow{border-left-color:var(--yellow)}.zone-card.red{border-left-color:var(--red)}.zone-card.blue{border-left-color:var(--blue)}
+.zone-title{font-size:10px;font-weight:850;color:var(--navy)}
+.zone-value{font-size:18px;font-weight:850;color:#263e56;margin-top:3px;font-variant-numeric:tabular-nums}
+.zone-value small{font-size:9px;color:var(--muted);font-weight:600}
+.zone-detail{font-size:9px;color:var(--muted);line-height:1.4;margin-top:3px}
+.delta{font-size:9px;font-weight:800;margin-top:4px}.delta.up{color:#a63a3a}.delta.down{color:#176b49}.delta.same{color:#66778a}
+.compare-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.compare-table{border-collapse:collapse;width:100%;min-width:600px;font-size:10px}
+.compare-table th,.compare-table td{padding:8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.compare-table th:first-child,.compare-table td:first-child{text-align:left;position:sticky;left:0;background:white}
+.compare-table thead th{background:#f2f5f8;color:#58697b}
+.delta-positive{color:#a33d3d;font-weight:850}.delta-negative{color:#176b49;font-weight:850}.delta-neutral{color:#687789}
+.timeline{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.timeline span{background:#f0f3f6;border-radius:8px;padding:6px 8px;font-size:9px;color:#58697b}
+.report-preview{border:1px dashed #c7d1db;border-radius:11px;padding:13px;background:#fbfcfd;font-size:10px;line-height:1.55;color:#596779}
+.report-preview strong{color:var(--navy)}
+.notice{font-size:10px;line-height:1.5;color:#76591b;background:#fff8e8;border:1px solid #f0dfb8;padding:10px 12px;border-radius:10px;margin-top:12px}
+.history{border-top:1px solid var(--line);padding-top:13px;margin-top:16px}
+.profile-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.footer{text-align:center;color:#8793a0;font-size:9px;line-height:1.5;padding:10px 5px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;border-radius:99px;padding:11px 16px;font-size:11px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;z-index:20}
+.toast.show{opacity:1}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.right-col{display:grid;grid-template-columns:1fr}.app{padding:13px}}
+@media(max-width:600px){
+ .app{padding:10px}.panel{padding:13px}.intro{align-items:flex-start;flex-direction:column}.intro h2{font-size:20px}
+ header{padding:15px}.header-tag{display:none}.brand h1{font-size:15px}
+ .fields{gap:9px}.maps{gap:6px}.body-card{padding:8px 4px}.body-card svg{height:225px}
+ .zone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.auto-grid{grid-template-columns:1fr}
+ .metric-strip{grid-template-columns:repeat(3,1fr);gap:5px}.metric{padding:8px}.metric strong{font-size:15px}
+ .profile-row{grid-template-columns:1fr}.cta-row{width:100%}.cta-row .btn{flex:1}
+}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:white}.app{max-width:none;padding:0}
+ header{background:white;color:var(--navy);border:1px solid #ccd5de;box-shadow:none;padding:10px 14px;border-radius:0}
+ .brand p,.header-tag{color:#687789}.brand-mark{color:#b28b4c;border-color:#c6a36b}
+ .intro{padding:12px 0}.intro h2{font-size:19px}
+ .layout{display:block}.panel{box-shadow:none;border:1px solid #d8e0e7;margin-bottom:9px;padding:11px;break-inside:avoid}
+ .left-actions,.history,.profile-tools,.no-print,.toast{display:none!important}
+ .maps{grid-template-columns:1fr 1fr}.body-card svg{height:210px}
+ .zone-grid{grid-template-columns:repeat(2,1fr)}.auto-grid{grid-template-columns:repeat(2,1fr)}
+ .metric-strip{grid-template-columns:repeat(3,1fr)}
+ .compare-wrap{overflow:visible}.compare-table{min-width:0;font-size:8px}
+ .compare-table th,.compare-table td{padding:5px}
+ .compare-table th:first-child,.compare-table td:first-child{position:static}
+ .right-col{display:block}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand">
+  <div class="brand-mark">A</div>
+  <div><h1>ANTROPOMETRÍA CORPORAL</h1><p>Valoración · análisis · seguimiento</p></div>
+ </div>
+ <div class="header-tag">SISTEMA PROFESIONAL · INFORME  FINAL</div>
+</header>
+
+<section class="intro">
+ <div>
+  <div class="eyebrow">Ficha de valoración individual</div>
+  <h2>Evaluación antropométrica del paciente</h2>
+  <p>Ingresa peso, estatura y perímetros. El sistema calcula indicadores, interpreta los criterios disponibles y prepara el informe para imprimir o guardar como PDF.</p>
+ </div>
+ <div class="cta-row no-print">
+  <button class="btn gold" id="generateTop">Generar informe PDF</button>
+  <button class="btn secondary" id="saveTop">Guardar valoración</button>
+ </div>
+</section>
+
+<main class="layout">
+<section class="left-col">
+ <div class="panel">
+  <div class="section-head"><div><div class="eyebrow">01 · Identificación</div><h3>Datos del paciente</h3></div></div>
+  <div class="fields">
+   <div class="field full"><label for="patientName">Nombre del paciente</label><input id="patientName" placeholder="Nombre y apellido"></div>
+   <div class="field"><label for="patientCode">Código de ficha</label><input id="patientCode" placeholder="Ej. PAC-001"></div>
+   <div class="field"><label for="assessmentDate">Fecha de valoración</label><input id="assessmentDate" type="date"></div>
+   <div class="field"><label for="age">Edad (años)</label><input id="age" type="number" min="1" max="120" placeholder="Ej. 26"></div>
+   <div class="field"><label for="sex">Sexo de referencia</label><select id="sex"><option value="">Seleccionar</option><option>Femenino</option><option>Masculino</option><option>Otro / no especifica</option></select></div>
+   <div class="field"><label for="height">Estatura (cm)</label><input id="height" type="number" min="50" max="250" step="0.1" placeholder="Ej. 171"></div>
+   <div class="field"><label for="weight">Peso corporal (kg)</label><input id="weight" type="number" min="1" max="400" step="0.1" placeholder="Ej. 85"></div>
+  </div>
+  <div class="metric-strip">
+   <div class="metric"><span>IMC</span><strong id="bmiValue">—</strong><small>kg/m²</small></div>
+   <div class="metric"><span>Cintura/estatura</span><strong id="whtrValue">—</strong><small>índice</small></div>
+   <div class="metric"><span>Cintura/cadera</span><strong id="whrValue">—</strong><small>índice</small></div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="eyebrow">02 · Mediciones</div><h3>Perímetros corporales (cm)</h3>
+  <div class="fields">
+   <div class="field"><label for="waist">Cintura / abdomen</label><input id="waist" type="number" min="1" step="0.1" placeholder="Ej. 84"></div>
+   <div class="field"><label for="hip">Cadera</label><input id="hip" type="number" min="1" step="0.1" placeholder="Ej. 98"></div>
+   <div class="field"><label for="chest">Pecho / tórax</label><input id="chest" type="number" min="1" step="0.1" placeholder="Ej. 96"></div>
+   <div class="field"><label for="neck">Cuello</label><input id="neck" type="number" min="1" step="0.1" placeholder="Ej. 36"></div>
+   <div class="field"><label for="armRight">Brazo derecho relajado</label><input id="armRight" type="number" min="1" step="0.1" placeholder="Ej. 31"></div>
+   <div class="field"><label for="armLeft">Brazo izquierdo relajado</label><input id="armLeft" type="number" min="1" step="0.1" placeholder="Ej. 30"></div>
+   <div class="field"><label for="thighRight">Muslo derecho</label><input id="thighRight" type="number" min="1" step="0.1" placeholder="Ej. 55"></div>
+   <div class="field"><label for="thighLeft">Muslo izquierdo</label><input id="thighLeft" type="number" min="1" step="0.1" placeholder="Ej. 54"></div>
+   <div class="field"><label for="calfRight">Pantorrilla derecha</label><input id="calfRight" type="number" min="1" step="0.1" placeholder="Ej. 37"></div>
+   <div class="field"><label for="calfLeft">Pantorrilla izquierda</label><input id="calfLeft" type="number" min="1" step="0.1" placeholder="Ej. 36"></div>
+  </div>
+  <p class="helper">Mide siempre con el mismo protocolo, punto anatómico, postura y tensión de cinta. Los perímetros no separan por sí solos músculo y grasa.</p>
+  <div class="field" style="margin-top:12px"><label for="notes">Observaciones / objetivo de trabajo</label><textarea id="notes" rows="3" placeholder="Ej. Objetivo: reducir perímetro abdominal y mejorar fuerza de miembros inferiores."></textarea></div>
+  <div class="actions left-actions">
+   <button class="btn primary" id="saveBtn">Guardar valoración</button>
+   <button class="btn gold" id="generateBtn">Generar informe PDF</button>
+   <button class="btn outline" id="newVisitBtn">Nueva valoración</button>
+  </div>
+  <div class="history no-print">
+   <div class="eyebrow">Historial local</div>
+   <div class="field" style="margin-top:8px"><label for="patientSelect">Pacientes</label><select id="patientSelect"><option value="">Aún no hay pacientes guardados</option></select></div>
+   <div class="actions"><button class="btn secondary" id="openPatientBtn">Abrir paciente</button></div>
+   <div class="field" style="margin-top:9px"><label for="recordSelect">Valoraciones guardadas</label><select id="recordSelect"><option value="">Sin registros</option></select></div>
+   <div class="actions">
+    <button class="btn secondary" id="loadRecordBtn">Abrir valoración</button>
+    <button class="btn danger" id="deleteRecordBtn">Eliminar valoración</button>
+    <button class="btn outline" id="backupBtn">Exportar respaldo</button>
+   </div>
+  </div>
+  <div class="notice"><strong>Privacidad:</strong> los datos se guardan solo en este navegador. Este prototipo no tiene inicio de sesión, cifrado ni sincronización. Usa datos ficticios durante las pruebas; antes de almacenar datos clínicos identificables en producción, se debe implementar seguridad y control de acceso.</div>
+ </div>
+</section>
+
+<section class="right-col">
+ <div class="panel">
+  <div class="eyebrow">03 · Resultado automático</div><h3>Interpretación de indicadores</h3>
+  <div class="auto-grid" id="resultsGrid">
+   <div class="result-card pending"><span>IMC</span><strong>Esperando datos</strong><small>Ingresa peso, estatura y edad.</small></div>
+   <div class="result-card pending"><span>Cintura/estatura</span><strong>Esperando datos</strong><small>Ingresa cintura y estatura.</small></div>
+   <div class="result-card pending"><span>Cintura/cadera</span><strong>Esperando datos</strong><small>Ingresa cintura, cadera, edad y sexo.</small></div>
+  </div>
+  <div class="notice">Las categorías son orientativas. El IMC no distingue grasa de músculo. Los perímetros de brazos, muslos y pantorrillas sirven para seguimiento, pero no permiten diagnosticar masa muscular adecuada.</div>
+ </div>
+
+ <div class="panel">
+  <div class="eyebrow">04 · Mapa corporal</div><h3>Zonas anteriores y posteriores</h3>
+  <div class="legend">
+   <span class="g"><i class="dot"></i>Rango de referencia</span>
+   <span class="y"><i class="dot"></i>Atención</span>
+   <span class="r"><i class="dot"></i>Riesgo aumentado</span>
+   <span class="b"><i class="dot"></i>Medición registrada</span>
+   <span class="n"><i class="dot"></i>Sin dato</span>
+  </div>
+  <div class="maps">
+   <div class="body-card">
+    <h4>VISTA ANTERIOR</h4>
+    <svg viewBox="0 0 240 440" role="img" aria-label="Mapa corporal anterior">
+     <circle class="body-base" cx="120" cy="30" r="19"/>
+     <path class="body-base" d="M108 50 Q120 56 132 50 L133 72 Q120 80 107 72Z"/>
+     <path class="body-base" d="M91 73 Q78 78 72 98 L48 183 Q45 194 54 198 Q63 201 68 190 L94 126 L99 92Z"/>
+     <path class="body-base" d="M149 73 Q162 78 168 98 L192 183 Q195 194 186 198 Q177 201 172 190 L146 126 L141 92Z"/>
+     <path class="body-base" d="M91 73 Q120 62 149 73 L160 105 L151 220 Q120 234 89 220 L80 105Z"/>
+     <path class="body-base" d="M91 215 Q120 226 149 215 L151 245 Q120 254 89 245Z"/>
+     <path class="body-base" d="M91 241 Q105 247 117 246 L113 328 Q108 340 96 336 L86 254Z"/>
+     <path class="body-base" d="M123 246 Q135 247 149 241 L154 254 L144 336 Q132 340 127 328Z"/>
+     <path class="body-base" d="M96 334 Q108 339 113 328 L111 408 Q109 419 98 417 Q90 416 91 406Z"/>
+     <path class="body-base" d="M127 328 Q132 339 144 334 L149 406 Q150 416 142 417 Q131 419 129 408Z"/>
+     <path class="zone status-none" data-zone="armRight" d="M91 77 Q78 81 73 99 L51 182 Q49 191 57 193 L65 188 L91 121Z"/>
+     <path class="zone status-none" data-zone="armLeft" d="M149 77 Q162 81 167 99 L189 182 Q191 191 183 193 L175 188 L149 121Z"/>
+     <path class="zone status-none" data-zone="chest" d="M91 76 Q120 66 149 76 L155 112 L151 153 L89 153 L85 112Z"/>
+     <path class="zone status-none" data-zone="waist" d="M89 154 L151 154 L149 218 Q120 229 91 218Z"/>
+     <path class="zone status-none" data-zone="thighRight" d="M91 244 Q104 249 117 247 L113 326 Q108 337 97 333 L87 255Z"/>
+     <path class="zone status-none" data-zone="thighLeft" d="M123 247 Q136 249 149 244 L153 255 L143 333 Q132 337 127 326Z"/>
+     <path class="zone status-none" data-zone="calfRight" d="M97 335 Q107 340 113 329 L111 407 Q109 417 99 415 Q92 414 93 406Z"/>
+     <path class="zone status-none" data-zone="calfLeft" d="M127 329 Q133 340 143 335 L147 406 Q148 414 141 415 Q131 417 129 407Z"/>
+     <path class="body-line" d="M120 77 L120 218 M120 250 L120 325"/>
+     <text class="map-label" x="61" y="145">BRAZO D.</text><text class="map-label" x="179" y="145">BRAZO I.</text>
+     <text class="map-label" x="120" y="119">PECHO</text><text class="map-label" x="120" y="187">CINTURA</text>
+     <text class="map-label" x="103" y="285">MUSLO D.</text><text class="map-label" x="138" y="285">MUSLO I.</text>
+     <text class="map-label" x="103" y="374">PANT. D.</text><text class="map-label" x="138" y="374">PANT. I.</text>
+    </svg>
+    <div class="body-note">Derecha e izquierda del paciente.</div>
+   </div>
+   <div class="body-card">
+    <h4>VISTA POSTERIOR</h4>
+    <svg viewBox="0 0 240 440" role="img" aria-label="Mapa corporal posterior">
+     <circle class="body-base" cx="120" cy="30" r="19"/>
+     <path class="body-base" d="M108 50 Q120 56 132 50 L133 72 Q120 80 107 72Z"/>
+     <path class="body-base" d="M91 73 Q78 78 72 98 L48 183 Q45 194 54 198 Q63 201 68 190 L94 126 L99 92Z"/>
+     <path class="body-base" d="M149 73 Q162 78 168 98 L192 183 Q195 194 186 198 Q177 201 172 190 L146 126 L141 92Z"/>
+     <path class="body-base" d="M91 73 Q120 62 149 73 L160 105 L151 220 Q120 234 89 220 L80 105Z"/>
+     <path class="body-base" d="M91 215 Q120 226 149 215 L151 245 Q120 254 89 245Z"/>
+     <path class="body-base" d="M91 241 Q105 247 117 246 L113 328 Q108 340 96 336 L86 254Z"/>
+     <path class="body-base" d="M123 246 Q135 247 149 241 L154 254 L144 336 Q132 340 127 328Z"/>
+     <path class="body-base" d="M96 334 Q108 339 113 328 L111 408 Q109 419 98 417 Q90 416 91 406Z"/>
+     <path class="body-base" d="M127 328 Q132 339 144 334 L149 406 Q150 416 142 417 Q131 419 129 408Z"/>
+     <path class="zone status-none" data-zone="armRight" d="M91 77 Q78 81 73 99 L51 182 Q49 191 57 193 L65 188 L91 121Z"/>
+     <path class="zone status-none" data-zone="armLeft" d="M149 77 Q162 81 167 99 L189 182 Q191 191 183 193 L175 188 L149 121Z"/>
+     <path class="zone status-none" data-zone="back" d="M91 76 Q120 66 149 76 L155 112 L151 151 L89 151 L85 112Z"/>
+     <path class="zone status-none" data-zone="waist" d="M89 152 L151 152 L151 211 Q120 220 89 211Z"/>
+     <path class="zone status-none" data-zone="hip" d="M89 212 Q120 225 151 212 L151 245 Q120 254 89 245Z"/>
+     <path class="zone status-none" data-zone="thighRight" d="M91 244 Q104 249 117 247 L113 326 Q108 337 97 333 L87 255Z"/>
+     <path class="zone status-none" data-zone="thighLeft" d="M123 247 Q136 249 149 244 L153 255 L143 333 Q132 337 127 326Z"/>
+     <path class="zone status-none" data-zone="calfRight" d="M97 335 Q107 340 113 329 L111 407 Q109 417 99 415 Q92 414 93 406Z"/>
+     <path class="zone status-none" data-zone="calfLeft" d="M127 329 Q133 340 143 335 L147 406 Q148 414 141 415 Q131 417 129 407Z"/>
+     <path class="body-line" d="M120 77 L120 211 M120 250 L120 325"/>
+     <text class="map-label" x="61" y="145">BRAZO D.</text><text class="map-label" x="179" y="145">BRAZO I.</text>
+     <text class="map-label" x="120" y="119">ESPALDA</text><text class="map-label" x="120" y="183">LUMBAR</text>
+     <text class="map-label" x="120" y="232">CADERA</text>
+     <text class="map-label" x="103" y="285">MUSLO D.</text><text class="map-label" x="138" y="285">MUSLO I.</text>
+     <text class="map-label" x="103" y="374">PANT. D.</text><text class="map-label" x="138" y="374">PANT. I.</text>
+    </svg>
+    <div class="body-note">Mapa esquemático de seguimiento.</div>
+   </div>
+  </div>
+  <p class="helper">El abdomen/cintura se colorea automáticamente con la relación cintura/estatura. Las otras zonas se marcan en azul cuando tienen una medición registrada; no se etiquetan como músculo adecuado o inadecuado porque el perímetro no permite saberlo.</p>
+ </div>
+
+ <div class="panel">
+  <div class="eyebrow">05 · Resultado por región</div><h3>Medidas de cada zona</h3>
+  <div class="zone-grid" id="zoneCards">
+   <div class="zone-card"><div class="zone-title">Cintura / abdomen</div><div class="zone-value">— <small>cm</small></div><div class="zone-detail">Pendiente de medición.</div></div>
+   <div class="zone-card"><div class="zone-title">Cadera</div><div class="zone-value">— <small>cm</small></div><div class="zone-detail">Pendiente de medición.</div></div>
+   <div class="zone-card"><div class="zone-title">Pecho</div><div class="zone-value">— <small>cm</small></div><div class="zone-detail">Pendiente de medición.</div></div>
+   <div class="zone-card"><div class="zone-title">Brazo derecho</div><div class="zone-value">— <small>cm</small></div><div class="zone-detail">Pendiente de medición.</div></div>
+   <div class="zone-card"><div class="zone-title">Brazo izquierdo</div><div class="zone-value">— <small>cm</small></div><div class="zone-detail">Pendiente de medición.</div></div>
+   <div class="zone-card"><div class="zone-title">Muslo derecho</div><div class="zone-value">— <small>cm</small></div><div class="zone-detail">Pendiente de medición.</div></div>
+   <div class="zone-card"><div class="zone-title">Muslo izquierdo</div><div class="zone-value">— <small>cm</small></div><div class="zone-detail">Pendiente de medición.</div></div>
+   <div class="zone-card"><div class="zone-title">Pantorrilla derecha</div><div class="zone-value">— <small>cm</small></div><div class="zone-detail">Pendiente de medición.</div></div>
+   <div class="zone-card"><div class="zone-title">Pantorrilla izquierda</div><div class="zone-value">— <small>cm</small></div><div class="zone-detail">Pendiente de medición.</div></div>
+   <div class="zone-card"><div class="zone-title">Cuello</div><div class="zone-value">— <small>cm</small></div><div class="zone-detail">Pendiente de medición.</div></div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="eyebrow">06 · Evolución</div><h3>Comparación de valoraciones</h3>
+  <p class="helper" style="margin:0 0 10px">Compara la medición inicial, la última valoración anterior y la actual. Un cambio de perímetro no demuestra por sí solo ganancia muscular o pérdida de grasa.</p>
+  <div id="comparison" class="compare-wrap"><div style="padding:12px;font-size:10px;color:#687789">Guarda una valoración para iniciar el seguimiento.</div></div>
+  <div id="timeline" class="timeline"></div>
+ </div>
+
+ <div class="panel">
+  <div class="eyebrow">07 · Informe final</div><h3>Resumen para entregar al paciente</h3>
+  <div id="reportPreview" class="report-preview">Completa los datos del paciente y sus mediciones. El resultado se actualizará automáticamente aquí.</div>
+  <div class="actions no-print">
+   <button class="btn gold block" id="generateBottom">Generar informe PDF / Imprimir</button>
+  </div>
+ </div>
+</section>
+</main>
+<div class="footer">ANTROPOMETRÍA CORPORAL · Herramienta de apoyo a la valoración y seguimiento. No sustituye el juicio clínico ni constituye un diagnóstico médico.</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fieldIds=["patientName","patientCode","assessmentDate","age","sex","height","weight","waist","hip","chest","neck","armRight","armLeft","thighRight","thighLeft","calfRight","calfLeft","notes"];
+const perimeterRows=[
+ ["waist","Cintura / abdomen"],["hip","Cadera"],["chest","Pecho"],["neck","Cuello"],
+ ["armRight","Brazo derecho"],["armLeft","Brazo izquierdo"],["thighRight","Muslo derecho"],
+ ["thighLeft","Muslo izquierdo"],["calfRight","Pantorrilla derecha"],["calfLeft","Pantorrilla izquierda"]
+];
+let records=[],currentId=null,storageAvailable=true;
+try{records=JSON.parse(localStorage.getItem("anthropometryFinalRecords")||"[]");if(!Array.isArray(records))records=[];}
+catch(e){storageAvailable=false;records=[];}
+
+function value(id){return $(id).value.trim();}
+function number(id){const n=parseFloat(value(id));return Number.isFinite(n)?n:null;}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2400);}
+function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+function bmi(){const w=number("weight"),h=number("height");return w&&h? w/((h/100)**2):null;}
+function keyFor(f){const code=String(f.patientCode||"").trim().toLowerCase();if(code)return "code:"+code;const name=String(f.patientName||"").trim().toLowerCase();return name?"name:"+name:"";}
+function currentKey(){return keyFor({patientCode:value("patientCode"),patientName:value("patientName")});}
+function patientRecords(){const k=currentKey();return records.filter(r=>keyFor(r.fields||{})===k).sort((a,b)=>String((a.fields||{}).assessmentDate||"").localeCompare(String((b.fields||{}).assessmentDate||""))||String(a.savedAt||"").localeCompare(String(b.savedAt||"")));}
+function previousRecord(list){const current=records.find(r=>r.id===currentId);const date=current?String((current.fields||{}).assessmentDate||""):value("assessmentDate");const time=current?String(current.savedAt||""):"~";return list.filter(r=>r.id!==currentId).filter(r=>{const f=r.fields||{},d=String(f.assessmentDate||"");return d<date||(d===date&&String(r.savedAt||"")<time);}).slice(-1)[0]||null;}
+function classifyBMI(v,age){
+ if(age===null||age<18)return {level:"pending",title:"No aplicar clasificación adulta",detail:"En menores de 18 años se necesitan curvas de IMC para edad y sexo."};
+ if(v<18.5)return {level:"yellow",title:"Bajo peso por IMC",detail:"IMC inferior a 18,5 kg/m². Interpretar junto con historia clínica y estado nutricional."};
+ if(v<25)return {level:"green",title:"Intervalo de referencia",detail:"IMC de 18,5 a 24,9 kg/m². No mide directamente la grasa corporal."};
+ if(v<30)return {level:"yellow",title:"Sobrepeso por IMC",detail:"IMC de 25 a 29,9 kg/m². Valorar también cintura y composición corporal."};
+ return {level:"red",title:"Obesidad por IMC",detail:"IMC de 30 kg/m² o más. Es un indicador de cribado, no un diagnóstico por sí solo."};
+}
+function classifyWHtR(ratio,bmiValue,age){
+ if(age===null||age<18)return {level:"pending",title:"No aplicar clasificación adulta",detail:"En menores de 18 años se necesitan referencias pediátricas."};
+ if(bmiValue!==null&&bmiValue>=35)return {level:"pending",title:"Interpretación limitada",detail:"La guía NICE aplica este criterio en adultos con IMC inferior a 35 kg/m²."};
+ if(ratio<0.4)return {level:"pending",title:"Por debajo del intervalo orientativo",detail:"Relación menor de 0,40; revisar técnica y contexto individual."};
+ if(ratio<0.5)return {level:"green",title:"Sin aumento identificado",detail:"Relación cintura/estatura de 0,40 a 0,49."};
+ if(ratio<0.6)return {level:"yellow",title:"Adiposidad central aumentada",detail:"Relación de 0,50 a 0,59; conviene valorar riesgo cardiometabólico."};
+ return {level:"red",title:"Adiposidad central alta",detail:"Relación de 0,60 o más; requiere valoración integral del riesgo."};
+}
+function classifyWHR(ratio,sex,age){
+ if(age===null||age<18||!["Femenino","Masculino"].includes(sex))return null;
+ const cut=sex==="Masculino"?0.90:0.85;
+ return ratio>=cut
+ ?{level:"yellow",title:"Por encima del umbral orientativo",detail:`Referencia orientativa para ${sex.toLowerCase()}: ${cut.toFixed(2)}.`}
+ :{level:"green",title:"Por debajo del umbral orientativo",detail:`Referencia orientativa para ${sex.toLowerCase()}: ${cut.toFixed(2)}. No descarta otros riesgos.`};
+}
+function card(title,status,detail,level){return `<div class="result-card ${level}"><span>${title}</span><strong>${status}</strong><small>${detail}</small></div>`;}
+function setZoneClass(zone,status){
+ document.querySelectorAll(`[data-zone="${zone}"]`).forEach(el=>{el.classList.remove("status-none","status-recorded","status-green","status-yellow","status-red");el.classList.add("status-"+status);});
+}
+function calcState(){
+ const age=number("age"),b=bmi(),waist=number("waist"),hip=number("hip"),h=number("height");
+ const whtr=waist&&h?waist/h:null, whr=waist&&hip?waist/hip:null;
+ return {age,b,waist,hip,h,whtr,whr,bmiClass:b!==null?classifyBMI(b,age):null,whtrClass:whtr!==null?classifyWHtR(whtr,b,age):null,whrClass:whr!==null?classifyWHR(whr,value("sex"),age):null};
+}
+function updateMap(s){
+ const dataStatus={
+  armRight:number("armRight")!==null?"recorded":"none",
+  armLeft:number("armLeft")!==null?"recorded":"none",
+  chest:number("chest")!==null?"recorded":"none",
+  hip:number("hip")!==null?"recorded":"none",
+  thighRight:number("thighRight")!==null?"recorded":"none",
+  thighLeft:number("thighLeft")!==null?"recorded":"none",
+  calfRight:number("calfRight")!==null?"recorded":"none",
+  calfLeft:number("calfLeft")!==null?"recorded":"none",
+  back:"none"
+ };
+ Object.entries(dataStatus).forEach(([zone,status])=>setZoneClass(zone,status));
+ const central=s.whtrClass&&["green","yellow","red"].includes(s.whtrClass.level)?s.whtrClass.level:"none";
+ setZoneClass("waist",central);
+}
+function deltaHTML(now,before,unit){
+ const a=parseFloat(now),b=parseFloat(before);
+ if(!Number.isFinite(a)||!Number.isFinite(b))return "";
+ const d=a-b,cls=Math.abs(d)<.05?"same":d>0?"up":"down";
+ return `<div class="delta ${cls}">Cambio vs. última valoración: ${d>0?"+":""}${d.toFixed(1)} ${unit}</div>`;
+}
+function updateZoneCards(s){
+ const prev=previousRecord(patientRecords()),pf=prev?(prev.fields||{}):{};
+ $("zoneCards").innerHTML=perimeterRows.map(([id,label])=>{
+  const n=number(id),isWaist=id==="waist";
+  let cls=n===null?"": "blue",detail=n===null?"Pendiente de medición.":"Medición registrada; úsala para seguimiento.";
+  if(isWaist&&s.whtrClass){cls=s.whtrClass.level;detail=`Cintura/estatura ${s.whtr?.toFixed(2)} · ${s.whtrClass.title}.`;}
+  return `<div class="zone-card ${cls}"><div class="zone-title">${label}</div><div class="zone-value">${n===null?"—":n.toFixed(1)} <small>cm</small></div><div class="zone-detail">${detail}</div>${n!==null?deltaHTML(n,pf[id],"cm"):""}</div>`;
+ }).join("");
+}
+function currentFields(){const f={};fieldIds.forEach(id=>f[id]=value(id));return f;}
+function updateComparison(){
+ const list=patientRecords(),base=list[0]||null,prev=previousRecord(list),current=currentFields();
+ if(!currentKey()){ $("comparison").innerHTML='<div style="padding:10px">Escribe nombre o código del paciente para iniciar su historial.</div>';$("timeline").innerHTML="";return;}
+ if(!list.length){$("comparison").innerHTML='<div style="padding:10px">Guarda la primera valoración para iniciar el seguimiento.</div>';$("timeline").innerHTML="";return;}
+ const rows=[["weight","Peso","kg"],...perimeterRows.map(([id,label])=>[id,label,"cm"])];
+ const baseF=base?.fields||{},prevF=prev?.fields||{};
+ const disp=(x,u)=>x!==""&&Number.isFinite(parseFloat(x))?`${parseFloat(x).toFixed(1)} ${u}`:"—";
+ const diff=(x,y,u)=>{const a=parseFloat(x),b=parseFloat(y);if(!Number.isFinite(a)||!Number.isFinite(b))return "—";const d=a-b;return `<strong class="${Math.abs(d)<.05?"delta-neutral":d<0?"delta-negative":"delta-positive"}">${d>0?"+":""}${d.toFixed(1)} ${u}</strong>`;};
+ let out=`<table class="compare-table"><thead><tr><th>Medida</th><th>Inicial<br>${esc(base.fields.assessmentDate||"—")}</th><th>Última previa<br>${esc(prev?.fields?.assessmentDate||"—")}</th><th>Actual<br>${esc(value("assessmentDate")||"—")}</th><th>Δ inicial</th><th>Δ previa</th></tr></thead><tbody>`;
+ rows.forEach(([id,label,u])=>{out+=`<tr><td>${label}</td><td>${disp(baseF[id]||"",u)}</td><td>${disp(prevF[id]||"",u)}</td><td><strong>${disp(current[id]||"",u)}</strong></td><td>${diff(current[id],baseF[id],u)}</td><td>${diff(current[id],prevF[id],u)}</td></tr>`;});
+ $("comparison").innerHTML=out+"</tbody></table>";
+ $("timeline").innerHTML=list.map((r,i)=>`<span>${i+1}. ${esc(r.fields.assessmentDate||"Sin fecha")} · ${esc(r.fields.weight||"—")} kg</span>`).join("");
+}
+function updateReport(s){
+ const name=value("patientName")||"Paciente sin identificar",date=value("assessmentDate")||"Fecha no indicada";
+ const info=[];
+ if(number("weight")!==null)info.push(`Peso: <strong>${number("weight").toFixed(1)} kg</strong>`);
+ if(number("height")!==null)info.push(`Estatura: <strong>${number("height").toFixed(1)} cm</strong>`);
+ if(s.b!==null)info.push(`IMC: <strong>${s.b.toFixed(1)} kg/m²</strong>`);
+ if(s.whtr!==null)info.push(`Cintura/estatura: <strong>${s.whtr.toFixed(2)}</strong>`);
+ if(s.whr!==null)info.push(`Cintura/cadera: <strong>${s.whr.toFixed(2)}</strong>`);
+ const interpretations=[
+  s.bmiClass?`IMC: <strong>${esc(s.bmiClass.title)}</strong>`:"IMC: sin datos suficientes",
+  s.whtrClass?`Adiposidad central: <strong>${esc(s.whtrClass.title)}</strong>`:"Adiposidad central: sin datos suficientes",
+  s.whr!==null?(s.whrClass?`Cintura/cadera: <strong>${esc(s.whrClass.title)}</strong>`:"Cintura/cadera calculada; no clasificada"):"Cintura/cadera: sin datos"
+ ];
+ const meas=perimeterRows.filter(([id])=>number(id)!==null).map(([id,label])=>`${label}: ${number(id).toFixed(1)} cm`);
+ const prev=previousRecord(patientRecords());
+ let comparison="No hay una valoración anterior guardada para comparar.";
+ if(prev){
+  const pf=prev.fields||{},d=[];
+  [["weight","peso","kg"],...perimeterRows.map(([id,label])=>[id,label.toLowerCase(),"cm"])].forEach(([id,label,u])=>{
+   const a=number(id),b=parseFloat(pf[id]);if(a!==null&&Number.isFinite(b)){const dif=a-b;d.push(`${label}: ${dif>0?"+":""}${dif.toFixed(1)} ${u}`);}
+  });
+  comparison=`Comparación con ${esc(pf.assessmentDate||"la valoración previa")}: ${d.length?d.join(" · "):"sin medidas coincidentes"}.`;
+ }
+ $("reportPreview").innerHTML=`<strong>${esc(name)}</strong> · ${esc(date)}<br>${info.length?info.join(" &nbsp;|&nbsp; "):"Ingresa peso y estatura para calcular los indicadores."}<br><br><strong>Interpretación automática</strong><br>${interpretations.join("<br>")}<br><br><strong>Mediciones por región</strong><br>${meas.length?meas.map(esc).join(" · "):"No se han registrado perímetros."}<br><br><strong>Evolución</strong><br>${comparison}<br><br><strong>Observaciones</strong><br>${esc(value("notes")||"Sin observaciones registradas.")}<br><br><em>Nota: el IMC y los índices de cintura son herramientas de cribado. Los perímetros no diferencian por sí solos músculo y grasa y no constituyen un diagnóstico.</em>`;
+}
+function updateAll(){
+ const s=calcState();
+ $("bmiValue").textContent=s.b===null?"—":s.b.toFixed(1);
+ $("whtrValue").textContent=s.whtr===null?"—":s.whtr.toFixed(2);
+ $("whrValue").textContent=s.whr===null?"—":s.whr.toFixed(2);
+ const cards=[];
+ cards.push(s.b===null?card("IMC","Esperando datos","Ingresa peso y estatura.","pending"):card(`IMC · ${s.b.toFixed(1)} kg/m²`,s.bmiClass.title,s.bmiClass.detail,s.bmiClass.level));
+ cards.push(s.whtr===null?card("Cintura/estatura","Esperando datos","Ingresa cintura y estatura.","pending"):card(`Cintura/estatura · ${s.whtr.toFixed(2)}`,s.whtrClass.title,s.whtrClass.detail,s.whtrClass.level));
+ cards.push(s.whr===null?card("Cintura/cadera","Esperando datos","Ingresa cintura y cadera.","pending"):card(`Cintura/cadera · ${s.whr.toFixed(2)}`,s.whrClass?s.whrClass.title:"Calculada, sin clasificación",s.whrClass?s.whrClass.detail:"Se requiere edad adulta y sexo de referencia para aplicar un umbral orientativo.",s.whrClass?s.whrClass.level:"pending"));
+ const n=perimeterRows.filter(([id])=>number(id)!==null).length;
+ cards.push(card("Perímetros registrados",`${n} de ${perimeterRows.length}`, "Se utilizan para describir y comparar medidas corporales, no para diagnosticar masa muscular.",n?"blue":"pending"));
+ $("resultsGrid").innerHTML=cards.join("");
+ updateMap(s);updateZoneCards(s);updateComparison();updateReport(s);
+}
+function saveData(){
+ if(!value("patientName")&&!value("patientCode")){toast("Ingresa el nombre o código del paciente.");$("patientName").focus();return false;}
+ const f=currentFields(),rec={id:currentId||"patient-"+Date.now(),savedAt:new Date().toISOString(),fields:f};
+ const i=records.findIndex(r=>r.id===rec.id);if(i>=0)records[i]=rec;else records.push(rec);
+ currentId=rec.id;
+ try{localStorage.setItem("anthropometryFinalRecords",JSON.stringify(records));}
+ catch(e){storageAvailable=false;toast("No se pudo guardar en este navegador. Exporta el respaldo.");}
+ renderSelectors();updateAll();$("recordSelect").value=currentId;
+ return true;
+}
+function renderSelectors(){
+ const ps=$("patientSelect"),rs=$("recordSelect"),oldP=ps.value,oldR=rs.value;
+ const groups=new Map();
+ records.forEach(r=>{const f=r.fields||{},k=keyFor(f);if(!k)return;if(!groups.has(k))groups.set(k,{key:k,name:f.patientName||f.patientCode||"Paciente",count:0});groups.get(k).count++;});
+ ps.innerHTML=groups.size?'<option value="">Selecciona paciente</option>':'<option value="">Aún no hay pacientes guardados</option>';
+ [...groups.values()].sort((a,b)=>a.name.localeCompare(b.name,"es")).forEach(g=>{const o=document.createElement("option");o.value=g.key;o.textContent=`${g.name} · ${g.count} valoración(es)`;ps.appendChild(o);});
+ if(groups.has(oldP))ps.value=oldP;
+ rs.innerHTML=records.length?'<option value="">Selecciona valoración</option>':'<option value="">Sin registros</option>';
+ [...records].sort((a,b)=>String((b.fields||{}).assessmentDate||"").localeCompare(String((a.fields||{}).assessmentDate||""))).forEach(r=>{const o=document.createElement("option");o.value=r.id;o.textContent=`${r.fields.patientName||r.fields.patientCode} · ${r.fields.assessmentDate||"Sin fecha"}`;rs.appendChild(o);});
+ if(records.some(r=>r.id===oldR))rs.value=oldR;
+}
+function openPatient(){
+ const k=$("patientSelect").value;if(!k){toast("Selecciona un paciente.");return;}
+ const rec=records.filter(r=>keyFor(r.fields||{})===k).sort((a,b)=>String((b.fields||{}).assessmentDate||"").localeCompare(String((a.fields||{}).assessmentDate||"")))[0];
+ if(!rec)return;
+ loadRecord(rec.id);
+}
+function loadRecord(id){
+ const r=records.find(x=>x.id===id);if(!r){toast("Selecciona una valoración.");return;}
+ fieldIds.forEach(k=>$(k).value=(r.fields||{})[k]||"");
+ currentId=r.id;renderSelectors();$("recordSelect").value=r.id;$("patientSelect").value=keyFor(r.fields||{});updateAll();toast("Valoración cargada.");
+}
+function newVisit(){
+ if(!value("patientName")&&!value("patientCode")){
+  const k=$("patientSelect").value;if(k){const r=records.filter(x=>keyFor(x.fields||{})===k).sort((a,b)=>String((b.fields||{}).assessmentDate||"").localeCompare(String((a.fields||{}).assessmentDate||"")))[0];if(r)fieldIds.forEach(id=>$(id).value=(r.fields||{})[id]||"");}
+ }
+ if(!value("patientName")&&!value("patientCode")){toast("Primero registra o abre un paciente.");return;}
+ currentId=null;
+ ["weight","waist","hip","chest","neck","armRight","armLeft","thighRight","thighLeft","calfRight","calfLeft","notes"].forEach(id=>$(id).value="");
+ $("assessmentDate").value=today();$("recordSelect").value="";updateAll();toast("Nueva valoración lista.");
+}
+function deleteRecord(){
+ const id=$("recordSelect").value;if(!id){toast("Selecciona una valoración guardada.");return;}
+ if(!confirm("¿Eliminar definitivamente esta valoración de este navegador?"))return;
+ records=records.filter(r=>r.id!==id);
+ try{localStorage.setItem("anthropometryFinalRecords",JSON.stringify(records));}catch(e){}
+ currentId=null;clearForm(false);renderSelectors();toast("Valoración eliminada.");
+}
+function clearForm(clearIdentity=true){
+ fieldIds.forEach(id=>$(id).value="");
+ currentId=null;$("assessmentDate").value=today();
+ if(clearIdentity){$("patientSelect").value="";$("recordSelect").value="";}
+ updateAll();
+}
+function exportBackup(){
+ const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),records},null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="respaldo_antropometria_corporal.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function generateReport(){
+ updateAll();
+ if(!value("patientName")&&!value("patientCode")){toast("Ingresa nombre o código antes de generar el informe.");$("patientName").focus();return;}
+ if(number("weight")===null&&number("waist")===null&&number("height")===null){toast("Ingresa al menos peso, estatura o cintura para generar el informe.");return;}
+ window.print();
+}
+fieldIds.forEach(id=>$(id).addEventListener("input",updateAll));
+$("saveBtn").addEventListener("click",saveData);
+$("saveTop").addEventListener("click",saveData);
+$("generateBtn").addEventListener("click",generateReport);
+$("generateTop").addEventListener("click",generateReport);
+$("generateBottom").addEventListener("click",generateReport);
+$("newVisitBtn").addEventListener("click",newVisit);
+$("openPatientBtn").addEventListener("click",openPatient);
+$("loadRecordBtn").addEventListener("click",()=>loadRecord($("recordSelect").value));
+$("deleteRecordBtn").addEventListener("click",deleteRecord);
+$("backupBtn").addEventListener("click",exportBackup);
+$("assessmentDate").value=today();
+renderSelectors();updateAll();
+if(!storageAvailable)toast("El navegador restringe el almacenamiento local; exporta respaldos.");
+</script>
+</body>
+</html>
